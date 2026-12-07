@@ -1,0 +1,334 @@
+
+/* ==============================
+   MAIN LOGIN PAGE
+================================ */
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+
+.login-container {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            rgba(10, 15, 35, 0.30),
+            rgba(10, 15, 35, 0.50)
+        ),
+        url("/login-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   GLASS LOGIN CARD
+================================ */
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(5px);
+
+  /*  border: 1px solid rgba(255, 255, 255, 0.30);*/
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.20);
+}
+
+
+/* ==============================
+   MAIN HEADING
+================================ */
+
+.login-card h1 {
+    text-align: center;
+
+    color: #480425;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==============================
+   WELCOME TEXT
+================================ */
+
+.login-card p {
+    text-align: center;
+
+    color: #480425;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   INPUT SECTION
+================================ */
+
+.input-section {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* INPUT FIELDS */
+
+.login-card input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px;
+
+    margin-top: 12px;
+    margin-bottom: 15px;
+
+    background: #1f3a58;
+
+    border: 1px solid rgba(255, 255, 255, 0.50);
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    color: #c3d0e6;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+
+/* INPUT PLACEHOLDER */
+
+.login-card input::placeholder {
+    color: #f16dbc;
+}
+
+
+/* INPUT FOCUS */
+
+.login-card input:focus {
+    background: #344960;
+
+    border-color: #818cf8;
+
+    box-shadow:
+        0 0 0 3px rgba(129, 140, 248, 0.20);
+}
+
+
+/* ==============================
+   LOGIN BUTTON
+================================ */
+
+.login-card button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #156b96,
+        #4338ca
+    );
+
+    color: #ffffff;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transform-origin: top left;
+
+    animation:
+        flyToInput 1.9s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* BUTTON HOVER */
+
+.login-card button:hover {
+    background: linear-gradient(
+        135deg,
+        #818cf8,
+        #4f46e5
+    );
+
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+
+/* BUTTON ACTIVE */
+
+.login-card button:active {
+    transform: scale(0.97);
+}
+
+
+/* ==============================
+   FLYING ANIMATION
+================================ */
+
+.login-card h1,
+.login-card p,
+.input-section {
+    transform-origin: top left;
+
+    animation:
+        flyToInput 1.5s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+}
+
+
+/* HEADING ANIMATION */
+
+.login-card h1 {
+    animation-delay: 0s;
+}
+
+
+/* PARAGRAPH ANIMATION */
+
+.login-card p {
+    animation-delay: 0.15s;
+}
+
+
+/* INPUT ANIMATION */
+
+.input-section {
+    animation-delay: 0.3s;
+}
+
+
+/* KEYFRAMES */
+
+@keyframes flyToInput {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate(-100vw, -100vh)
+            scale(0.08);
+
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 0.9;
+
+        transform:
+            translate(0, 0)
+            scale(1);
+
+        filter: blur(0);
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 480px) {
+
+    .login-card {
+        max-width: 100%;
+
+        padding: 25px;
+
+        border-radius: 18px;
+    }
+
+    .login-card h1 {
+        font-size: 27px;
+    }
+
+    .login-card p {
+        font-size: 13px;
+    }
+
+    .login-card input {
+        padding: 12px;
+    }
+
+    .login-card button {
+        padding: 13px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-card h1,
+    .login-card p,
+    .input-section,
+    .login-card button {
+        animation: none;
+        opacity: 0.1;
+        transform: none;
+        filter: none;
+    }
+
+}
